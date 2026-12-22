@@ -41,7 +41,7 @@ def led_centroid_knobs(c):
     a0, a1, a2 = config.LED_CENTROID_ANCHORS
     lo, hi = config.LED_KNOB_RANGE
     span = hi - lo
-    c = min(max(c, a0), a2)
+    c = min(max(c, a0), a2) # Limit c to [a0, a2] range
     knobs = [0.0, 0.0, 0.0]
     if c < a1:
         seg, t = 0, (c - a0) / (a1 - a0)

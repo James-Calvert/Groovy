@@ -9,10 +9,10 @@ QUEUE_DEPTH = 8               # chunks buffered between callback and analysis (~
 INPUT_GAIN = 1.0
 
 # ---- OSC ----
-OSC_TARGETS = [("192.168.178.63", 8012), ("192.168.178.42", 8012)]     
-OSC_BUNDLE  = False           # True = one UDP packet per chunk instead of ~20 (faster on the Pi,
-                              # but the receiver must understand OSC bundles)
+OSC_TARGETS = [("192.168.XXX.XX", 8012), ("192.168.XX.XX", 8012)]     
+OSC_BUNDLE  = True           # True = one UDP packet per chunk instead of ~20 (faster when True, but the receiver must understand OSC bundles)
 
+# Targets
 ADDR = {
     "bass": "/bass", "lower_mid": "/lower_mid", "mid": "/mid", "upper_mid": "/mid/upper",
     "presence": "/presence", "air": "/air",
@@ -24,7 +24,7 @@ ADDR = {
 
 # ---- Frequency bands ----
 BAND_NAMES    = ("bass", "lower_mid", "mid", "upper_mid", "presence", "air")
-BAND_EDGES_HZ = (20, 250, 400, 2000, 4000, 8000, 20000)      # one more edge than names
+BAND_EDGES_HZ = (20, 250, 400, 2000, 4000, 8000, 20000)     
 
 # ---- Adaptive normalisation (shared by bands, level, flux) ----
 PEAK_HALF_LIFE_S = 10.0       # how fast the remembered "loudest recent value" fades

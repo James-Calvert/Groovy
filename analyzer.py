@@ -74,15 +74,15 @@ class Analyzer:
         rms = float(np.sqrt(np.dot(chunk, chunk) / config.CHUNK))
         self.last_rms = rms
 
-        # Keep the long window for note/key fed
+        # Long window for note/key 
         with self.ring_lock:
             self.ring[:-config.CHUNK] = self.ring[config.CHUNK:]
             self.ring[-config.CHUNK:] = chunk
 
-        # ---- Noise gate: send one zero frame on entering silence, then wait ----
+        # ---- Noise gate----
         if rms < config.NOISE_GATE:
             if not self.silent:
-                self.silent = True
+                self.silent = True 
                 self.kick_env = 0.0
                 self.onsets.clear()
                 self.out.send_frame([(config.ADDR[k], 0.0) for k in config.CHUNK_RATE_KEYS])
@@ -90,12 +90,12 @@ class Analyzer:
         self.silent = False
 
         # ---- Spectrum ----
-        np.multiply(chunk, self.window, out=self.fft_in)
-        mag = np.abs(rfft(self.fft_in))
+        np.multiply(chunk, self.window, out=self.fft_in) # Hann window
+        mag = np.abs(rfft(self.fft_in)) # run fourier transform
         mag[0] = 0.0                                   # drop DC
 
         # ---- Frequency bands (mean magnitude per band, adaptively normalised) ----
-        sums = np.add.reduceat(mag[:self.band_idx[-1]], self.band_idx[:-1])
+        sums = np.add.reduceat(mag[:self.band_idx[-1]], self.band_idx[:-1]) 
         means = (sums / self.band_counts).tolist()
         bands = [f(v) for f, v in zip(self.band_norm, means)]
 

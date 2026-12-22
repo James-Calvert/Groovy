@@ -31,7 +31,8 @@ def main():
     try:
         with sd.InputStream(callback=audio.audio_callback, channels=channels, device=config.DEVICE,
                             samplerate=config.SAMPLE_RATE, blocksize=config.CHUNK, dtype="float32"):
-            next_status = time.time() + config.STATUS_EVERY_SEC
+            # Set up and run the status updates
+            next_status = time.time() + config.STATUS_EVERY_SEC 
             while True:
                 time.sleep(0.25)
                 if config.STATUS_EVERY_SEC and time.time() >= next_status:
